@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ebuka | Creative Developer & Designer</title>
+    <meta name="description" content="I'm a creative developer and designer focused on building beautiful, functional, and user-centered websites.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Particle Canvas -->
+    <canvas id="particles"></canvas>
+    
+    <!-- Purple Glow Effects -->
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+ 
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">E</span>
+                <span class="logo-text">Ebuka</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="projects.html" class="nav-link">Projects</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            
+            <a href="contact.html" class="cta-button">Let&apos;s Talk</a>
+            
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </nav>
+ 
+    <!-- scroll to top button -->
+    <button id="topBtn">
+    <i class="fa-solid fa-chevron-up"></i>
+    </button>
+ 
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <ul class="mobile-nav-links">
+            <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+            <li><a href="about.html" class="mobile-nav-link">About</a></li>
+            <li><a href="projects.html" class="mobile-nav-link">Projects</a></li>
+            <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
+        </ul>
+        <a href="contact.html" class="mobile-cta-button">Let&apos;s Talk</a>
+    </div>
+
+ 
+    <!-- Hero Section -->
+    <main id="home" class="hero">
+        <div class="hero-content"><br>
+            <br>
+            <p class="hero-subtitle">WELCOME TO MY WORLD</p>
+            <h1 class="hero-title">
+                Hi, I&apos;m <span class="highlight">Ebuka.</span>
+            </h1>
+            <h2 class="hero-tagline">
+                I build digital experiences<br>that <span class="highlight">inspire.</span>
+            </h2>
+            <p class="hero-description">
+                I&apos;m a creative developer and designer focused on building<br>
+                beautiful, functional, and user-centered websites.
+            </p>
+            
+            <div class="hero-buttons">
+                <a href="projects.html" class="btn btn-primary">
+                    View My Work
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                    </svg>
+                </a>
+                <a href="about.html" class="btn btn-secondary">
+                    About Me
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12H19M19 12L12 5M19 12L12 19"/>
+                    </svg>
+                </a>
+            </div>
+            
+            <div class="hero-footer">
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="GitHub">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Twitter">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="LinkedIn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="availability">
+                    <span class="availability-dot"></span>
+                    <span class="availability-text">Available for work</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-image">
+            <div class="portrait-container">
+                <div class="portrait-glow"></div>
+                <img src="images/HERO-IMG1.png" alt="Ebuka - Creative Developer" class="portrait">
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="mouse-wheel"></div>
+            </div>
+            <span class="scroll-text">SCROLL DOWN</span>
+        </div>
+    </main>
+ 
+ <!-- about section -->
+ 
+    <section class="about" id="about">
+    <div class="about-container">
+ 
+        <!-- Cube slides in from the left -->
+        <!-- <div class="cube-section reveal from-left">
+            <div class="cube">
+                <div class="face front">&lt;/&gt;</div>
+                <div class="face back">JS</div>
+                <div class="face left">CSS</div>
+                <div class="face right">HTML</div>
+                <div class="face top">UI</div>
+                <div class="face bottom">DEV</div>
+            </div>
+        </div> -->
+ 
+        <!-- About content slides in from the right -->
+        <div class="about-content reveal from-right">
+            <span class="section-tag">ABOUT ME</span>
+ 
+            <h2>Who <span>Am I?</span></h2>
+ 
+            <p>
+    I'm <span>Ebuka</span>, a passionate Web Developer who
+    loves building beautiful, functional, and user-friendly web
+    experiences. I focus on writing clean code and bringing ideas
+    to life with modern technologies.
+</p>
+ 
+<p>
+    I enjoy turning complex problems into simple, elegant
+    solutions.
+</p>
+ 
+            <div class="stats">
+                <div class="stat-card reveal from-bottom reveal-delay-1">
+                    <h3>1+</h3>
+                    <p>Years Experience</p>
+                </div>
+ 
+                <div class="stat-card reveal from-bottom reveal-delay-2">
+                    <h3>15+</h3>
+                    <p>Projects</p>
+                </div>
+ 
+                <div class="stat-card reveal from-bottom reveal-delay-3">
+                    <h3>100%</h3>
+                    <p>Dedication</p>
+                </div>
+            </div>
+        </div>
+ 
+    </div>
+</section>
+ 
+ 
+ 
+<section id="projects" class="projects">
+ 
+    <!-- Section header slides up from bottom -->
+    <div class="section-header reveal from-bottom">
+        <span class="section-tag">MY WORK</span>
+ 
+        <h2>Featured <span>Projects</span></h2>
+ 
+        <p>
+            A collection of projects showcasing creativity,
+            responsive design, and modern web development.
+        </p>
+    </div> <br> <br>
+ 
+    <div class="projects-grid">
+ 
+        <!-- Project 1 — from left -->
+        <div class="project-card reveal from-left reveal-delay-1">
+ 
+            <div class="project-image">
+                <img src="images/project1.png" alt="LinguaLume">
+            </div>
+ 
+            <div class="project-content">
+                <h3>LinguaLume</h3>
+ 
+                <p>
+                    Interactive language-learning platform for  mastering global languages.
+                </p>
+ 
+                <!-- <div class="tech-stack">
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                    <span>JavaScript</span>
+                </div>
+  -->
+                <div class="project-links">
+                    <a href=" https://youngsmart1472-prog.github.io/LinguaLume/" target="_blank">Live Demo</a>
+                    <!-- <a href="#" target="_blank">GitHub</a> -->
+                </div>
+            </div>
+ 
+        </div>
+ 
+        <!-- Project 2 — from bottom -->
+        <div class="project-card reveal from-bottom reveal-delay-2">
+ 
+            <div class="project-image">
+                <img src="images/project2.png" alt="Nova E-Commerce">
+            </div>
+ 
+            <div class="project-content">
+                <h3>Nova</h3>
+ 
+                <p>
+                    Modern fashion e-commerce experience with seamless online shopping.
+                </p>
+ 
+                <!-- <div class="tech-stack">
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                    <span>JavaScript</span>
+                </div> -->
+ 
+                <div class="project-links">
+                    <a href="https://youngsmart1472-prog.github.io/NOVA/" target="_blank">Live Demo</a>
+                    <!-- <a href="#" target="_blank">GitHub</a> -->
+                </div>
+            </div>
+ 
+        </div>
+ 
+        <!-- Project 3 — from right -->
+        <div class="project-card reveal from-right reveal-delay-3">
+ 
+            <div class="project-image">
+                <img src="images/project3.png" alt="Snapora Creations">
+            </div>
+ 
+            <div class="project-content">
+                <h3>Snapora Creations</h3>
+ 
+                <p>
+                    Professional photography studio website showcasing creative visual storytelling.
+                </p>
+ 
+                <!-- <div class="tech-stack">
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                    <span>JavaScript</span>
+                </div>
+  -->
+                <div class="project-links">
+                    <a href="https://youngsmart1472-prog.github.io/Snapora-creations/" target="_blank">Live Demo</a>
+                    <!-- <a href="#" target="_blank">GitHub</a> -->
+                </div>
+            </div>
+ 
+        </div>
+ 
+        <!-- Project 4 — from left -->
+        <div class="project-card reveal from-left reveal-delay-1">
+ 
+            <div class="project-image">
+                <img src="images/project4.png" alt="NexaStore">
+            </div>
+ 
+            <div class="project-content">
+                <h3>NexaStore</h3>
+ 
+                <p>
+                    Tech-focused e-commerce platform for gadgets and smart devices.
+                </p>
+ 
+                <!-- <div class="tech-stack">
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                    <span>JavaScript</span>
+                </div> -->
+ 
+                <div class="project-links">
+                    <a href="https://youngsmart1472-prog.github.io/Nexa-Store/" target="_blank">Live Demo</a>
+                    <!-- <a href="#" target="_blank">GitHub</a> -->
+                </div>
+            </div>
+ 
+        </div>
+ 
+        <!-- Project 5 — from bottom -->
+        <div class="project-card reveal from-bottom reveal-delay-2">
+ 
+            <div class="project-image">
+                <img src="images/project5.png" alt="SkillSpark">
+            </div>
+ 
+            <div class="project-content">
+                <h3>SkillSpark</h3>
+ 
+                <p>
+                    Learning platform designed to help users drvrlop valuable skills.
+                </p>
+ 
+                <!-- <div class="tech-stack">
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                    <span>JavaScript</span>
+                </div> -->
+ 
+                <div class="project-links">
+                    <a href="https://youngsmart1472-prog.github.io/skill-spark/" target="_blank">Live Demo</a>
+                    <!-- <a href="#" target="_blank">GitHub</a> -->
+                </div>
+            </div>
+ 
+        </div>
+ 
+        <!-- Project 6 — from right -->
+        <div class="project-card reveal from-right reveal-delay-3">
+ 
+            <div class="project-image">
+                <img src="images/project6.png" alt="Stakers Choice">
+            </div>
+ 
+            <div class="project-content">
+                <h3>Stakers Choice</h3>
+ 
+                <p>
+                    Modern betting insights and sports prediction platform.
+                </p>
+ 
+                <!-- <div class="tech-stack">
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                    <span>JavaScript</span>
+                </div> -->
+ 
+                <div class="project-links">
+                    <a href="https://youngsmart1472-prog.github.io/Stakers-Choice/" target="_blank">Live Demo</a>
+                    <!-- <a href="#" target="_blank">GitHub</a> -->
+                </div>
+            </div>
+ 
+        </div>
+ 
+    </div>
+ 
+    <div class="projects-btn reveal from-bottom">
+    <a href="projects.html" class="view-projects-btn">
+        Explore My Work
+        <i class="fas fa-arrow-right"></i>
+    </a>
+</div>
+ 
+</section>
+ 
+ 
+<section class="skills" id="skills">
+ 
+    <!-- Section title slides up -->
+    <div class="section-title reveal from-bottom">
+        <span>SKILLS & TECHNOLOGIES</span>
+        <h2>Skills & <span>Tech Stack</span></h2>
+        <p>
+            A combination of technical skills, tools, and technologies
+            I use to build modern and responsive web experiences.
+        </p>
+    </div>
+ 
+    <div class="skills-container">
+ 
+        <!-- Frontend Skills — from left -->
+        <div class="skills-card reveal from-left reveal-delay-1">
+ 
+            <h3>Frontend Skills</h3>
+ 
+           <div class="skill-info">
+    <span class="skill-name">
+        <i class="fa-brands fa-html5"></i>
+        HTML5
+    </span>
+    <span>95%</span>
+</div>
+ 
+<div class="skill-info">
+    <span class="skill-name">
+        <i class="fa-brands fa-css3-alt"></i>
+        CSS3
+    </span>
+    <span>90%</span>
+</div>
+ 
+<div class="skill-info">
+    <span class="skill-name">
+        <i class="fa-brands fa-js"></i>
+        JavaScript
+    </span>
+    <span>85%</span>
+</div>
+ 
+<div class="skill-info">
+    <span class="skill-name">
+        <i class="fa-solid fa-mobile-screen"></i>
+        Responsive Design
+    </span>
+    <span>95%</span>
+</div>
+ 
+<div class="skill-info">
+    <span class="skill-name">
+        <i class="fa-brands fa-css3"></i>
+        Tailwind CSS
+    </span>
+    <span>80%</span>
+</div>
+ 
+        </div>
+ 
+        <!-- Other Skills — from bottom -->
+        <div class="skills-card reveal from-bottom reveal-delay-2">
+ 
+            <h3>Other Skills</h3>
+ 
+           <div class="skill-info">
+    <span class="skill-name">
+        <i class="fa-solid fa-pen-ruler"></i>
+        UI/UX Design
+    </span>
+    <span>85%</span>
+</div>
+ 
+<div class="skill-info">
+    <span class="skill-name">
+        <i class="fa-brands fa-github"></i>
+        Git & GitHub
+    </span>
+    <span>90%</span>
+</div>
+ 
+<div class="skill-info">
+    <span class="skill-name">
+        <i class="fa-solid fa-code"></i>
+        Problem Solving
+    </span>
+    <span>80%</span>
+</div>
+ 
+<div class="skill-info">
+    <span class="skill-name">
+        <i class="fa-solid fa-globe"></i>
+        Cross-browser Testing
+    </span>
+    <span>85%</span>
+</div>
+ 
+<div class="skill-info">
+    <span class="skill-name">
+        <i class="fa-solid fa-gauge-high"></i>
+        Performance Optimization
+    </span>
+    <span>80%</span>
+</div>
+ 
+        </div>
+ 
+        <!-- Tech Stack — from right -->
+        <div class="skills-card reveal from-right reveal-delay-3">
+ 
+            <h3>Tech Stack</h3>
+ 
+            <div class="tech-grid">
+ 
+               <div class="tech-item">
+    <i class="fa-brands fa-html5"></i>
+    <span>HTML5</span>
+</div>
+ 
+<div class="tech-item">
+    <i class="fa-brands fa-css3-alt"></i>
+    <span>CSS3</span>
+</div>
+ 
+<div class="tech-item">
+    <i class="fa-brands fa-js"></i>
+    <span>JavaScript</span>
+</div>
+ 
+<div class="tech-item">
+    <i class="fa-brands fa-react"></i>
+    <span>React</span>
+</div>
+ 
+<div class="tech-item">
+    <i class="fa-brands fa-git-alt"></i>
+    <span>Git</span>
+</div>
+ 
+<div class="tech-item">
+    <i class="fa-brands fa-github"></i>
+    <span>GitHub</span>
+</div>
+ 
+<div class="tech-item">
+    <i class="fa-solid fa-code"></i>
+    <span>VS Code</span>
+</div>
+ 
+<div class="tech-item">
+    <i class="fa-brands fa-figma"></i>
+    <span>Figma</span>
+</div>
+ 
+<div class="tech-item">
+    <i class="fa-solid fa-cloud"></i>
+    <span>Netlify</span>
+</div>
+ 
+            </div>
+ 
+        </div>
+ 
+    </div>
+ 
+</section>
+ 
+ 
+ 
+<section class="contact" id="contact">
+ 
+    <!-- Contact header slides up -->
+    <div class="contact-header reveal from-bottom">
+        <span>GET IN TOUCH</span>
+ 
+        <h2>
+            Let's <span>Connect</span>
+        </h2>
+ 
+        <p>
+            Have a project in mind or just want to say hello?
+            I'd love to hear from you!
+        </p>
+    </div>
+ 
+    <div class="contact-cards">
+ 
+        <!-- WhatsApp — from left -->
+        <a href="https://wa.me/2347026991182" class="contact-card reveal from-left reveal-delay-1">
+ 
+            <div class="contact-icon">
+                <i class="fab fa-whatsapp"></i>
+            </div>
+ 
+            <div class="contact-info">
+                <span>Call / WhatsApp</span>
+                <h3>+234 702 699 1182</h3>
+            </div>
+ 
+        </a>
+ 
+        <!-- Email — from right -->
+        <a href="mailto:ebukainnocen1472@gmail.com" class="contact-card reveal from-right reveal-delay-2">
+ 
+            <div class="contact-icon">
+                <i class="fas fa-envelope"></i>
+            </div>
+ 
+            <div class="contact-info">
+                <span>Email</span>
+                <h3>ebukainnocen1472@gmail.com</h3>
+            </div>
+ 
+        </a>
+ 
+    </div>
+ 
+    <div class="contact-footer reveal from-bottom reveal-delay-3">
+        <i class="far fa-heart"></i>
+        <p>Looking forward to working with you!</p>
+    </div>
+ 
+</section>
+ 
+ 
+ 
+ 
+<footer class="footer">
+ 
+    <div class="footer-top-line"></div>
+ 
+    <div class="footer-grid">
+ 
+        <!-- Brand — from left -->
+        <div class="footer-brand reveal from-left reveal-delay-1">
+            <h2>● Ebuka</h2>
+ 
+            <p>
+                I build modern, responsive and
+                user-friendly web experiences
+                that make an impact.
+            </p>
+ 
+            <div class="contact-mini">
+                <i class="fab fa-whatsapp"></i>
+                <div>
+                    <span>Call / WhatsApp</span>
+                    <p>+234 702 699 1182</p>
+                </div>
+            </div>
+ 
+            <div class="contact-mini">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <span>Email</span>
+                    <p>ebukainnocen1472@gmail.com</p>
+                </div>
+            </div>
+ 
+            <div class="contact-mini">
+                <i class="fas fa-location-dot"></i>
+                <div>
+                    <span>Location</span>
+                    <p>Akwa Ibom State, Nigeria.</p>
+                </div>
+            </div>
+ 
+        </div>
+ 
+        <!-- Quick Links — from bottom -->
+        <div class="footer-links reveal from-bottom reveal-delay-2">
+            <h3>Quick Links</h3>
+ 
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+        </div>
+ 
+        <!-- Services — from bottom -->
+        <div class="footer-links reveal from-bottom reveal-delay-3">
+            <h3>Services</h3>
+ 
+            <a href="#">Frontend Development</a>
+            <a href="#">UI/UX Design</a>
+            <a href="#">Responsive Design</a>
+            <a href="#">Web Development</a>
+            <a href="#">Performance Optimization</a>
+        </div>
+ 
+        <!-- Newsletter — from right -->
+        <div class="footer-newsletter reveal from-right reveal-delay-4">
+ 
+            <h3>Stay Updated</h3>
+ 
+            <p>
+                Subscribe to get the latest updates
+                on new projects and articles.
+            </p>
+ 
+            <input
+                type="email"
+                placeholder="Your email address"
+            >
+ 
+            <button>
+                Subscribe
+                <i class="fas fa-paper-plane"></i>
+            </button>
+ 
+        </div>
+ 
+    </div>
+ 
+    <div class="footer-divider"></div>
+ 
+    <div class="footer-bottom">
+ 
+        <div class="socials">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+ 
+        <div class="copyright">
+            © 2026 Ebuka. All Rights Reserved.
+            <br>
+            Transforming ideas into modern, responsive, and engaging web experiences.
+        </div>
+ 
+         <a href="#top" class="footer-top-btn"><i class="fas fa-arrow-up"></i></a>
+ 
+    </div>
+ 
+</footer>
+<body id="top">
+ 
+ 
+<script>
+
+
+
+const hoverItems = document.querySelectorAll("a, button");
+
+hoverItems.forEach(item => {
+    item.addEventListener("mouseenter", () => {
+        ring.style.width = "70px";
+        ring.style.height = "70px";
+    });
+
+    item.addEventListener("mouseleave", () => {
+        ring.style.width = "40px";
+        ring.style.height = "40px";
+    });
+});
+
+ 
+//  scroll to top functionality
+document.getElementById("topBtn").addEventListener("click", () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+
+const topBtn = document.getElementById("topBtn");
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 100) {
+        topBtn.classList.add("show");
+    } else {
+        topBtn.classList.remove("show");
+    }
+});
+
+// ===== Particle Background System =====
+class ParticleSystem {
+    constructor() {
+        this.canvas = document.getElementById('particles');
+        this.ctx = this.canvas.getContext('2d');
+        this.particles = [];
+        this.mouseX = 0;
+        this.mouseY = 0;
+        
+        this.init();
+        this.animate();
+        this.addEventListeners();
+    }
+    
+    init() {
+        this.resize();
+        this.createParticles();
+    }
+    
+    resize() {
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+    }
+    
+    createParticles() {
+        const particleCount = Math.floor((this.canvas.width * this.canvas.height) / 15000);
+        
+        for (let i = 0; i < particleCount; i++) {
+            this.particles.push({
+                x: Math.random() * this.canvas.width,
+                y: Math.random() * this.canvas.height,
+                size: Math.random() * 2 + 0.5,
+                speedX: (Math.random() - 0.5) * 0.3,
+                speedY: (Math.random() - 0.5) * 0.3,
+                opacity: Math.random() * 0.5 + 0.2,
+                pulse: Math.random() * Math.PI * 2,
+                pulseSpeed: Math.random() * 0.02 + 0.01,
+                color: this.getParticleColor()
+            });
+        }
+    }
+    
+    getParticleColor() {
+        const colors = [
+            { r: 139, g: 92, b: 246 },
+            { r: 167, g: 139, b: 250 },
+            { r: 124, g: 58, b: 237 },
+            { r: 255, g: 255, b: 255 }
+        ];
+        return colors[Math.floor(Math.random() * colors.length)];
+    }
+    
+    drawParticle(particle) {
+        const pulseOpacity = particle.opacity + Math.sin(particle.pulse) * 0.2;
+        const { r, g, b } = particle.color;
+        
+        this.ctx.beginPath();
+        this.ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+        this.ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${Math.max(0, pulseOpacity)})`;
+        this.ctx.fill();
+        
+        if (particle.size > 1.5) {
+            this.ctx.beginPath();
+            this.ctx.arc(particle.x, particle.y, particle.size * 2, 0, Math.PI * 2);
+            const gradient = this.ctx.createRadialGradient(
+                particle.x, particle.y, 0,
+                particle.x, particle.y, particle.size * 2
+            );
+            gradient.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${pulseOpacity * 0.3})`);
+            gradient.addColorStop(1, 'rgba(139, 92, 246, 0)');
+            this.ctx.fillStyle = gradient;
+            this.ctx.fill();
+        }
+    }
+    
+    updateParticle(particle) {
+        particle.x += particle.speedX;
+        particle.y += particle.speedY;
+        particle.pulse += particle.pulseSpeed;
+        
+        const dx = this.mouseX - particle.x;
+        const dy = this.mouseY - particle.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        
+        if (distance < 150) {
+            const force = (150 - distance) / 150;
+            particle.x -= dx * force * 0.01;
+            particle.y -= dy * force * 0.01;
+        }
+        
+        if (particle.x < 0) particle.x = this.canvas.width;
+        if (particle.x > this.canvas.width) particle.x = 0;
+        if (particle.y < 0) particle.y = this.canvas.height;
+        if (particle.y > this.canvas.height) particle.y = 0;
+    }
+    
+    connectParticles() {
+        for (let i = 0; i < this.particles.length; i++) {
+            for (let j = i + 1; j < this.particles.length; j++) {
+                const dx = this.particles[i].x - this.particles[j].x;
+                const dy = this.particles[i].y - this.particles[j].y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                if (distance < 120) {
+                    const opacity = (1 - distance / 120) * 0.15;
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(this.particles[i].x, this.particles[i].y);
+                    this.ctx.lineTo(this.particles[j].x, this.particles[j].y);
+                    this.ctx.strokeStyle = `rgba(139, 92, 246, ${opacity})`;
+                    this.ctx.lineWidth = 0.5;
+                    this.ctx.stroke();
+                }
+            }
+        }
+    }
+    
+    animate() {
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        this.connectParticles();
+        this.particles.forEach(particle => {
+            this.updateParticle(particle);
+            this.drawParticle(particle);
+        });
+        requestAnimationFrame(() => this.animate());
+    }
+    
+    addEventListeners() {
+        window.addEventListener('resize', () => {
+            this.resize();
+            this.particles = [];
+            this.createParticles();
+        });
+        
+        window.addEventListener('mousemove', (e) => {
+            this.mouseX = e.clientX;
+            this.mouseY = e.clientY;
+        });
+    }
+}
+ 
+// ===== Mobile Menu Toggle =====
+class MobileMenu {
+    constructor() {
+        this.menuBtn = document.querySelector('.mobile-menu-btn');
+        this.mobileMenu = document.querySelector('.mobile-menu');
+        this.mobileLinks = document.querySelectorAll('.mobile-nav-link, .mobile-cta-button');
+        this.init();
+    }
+    
+    init() {
+        this.menuBtn.addEventListener('click', () => this.toggle());
+        this.mobileLinks.forEach(link => {
+            link.addEventListener('click', () => this.close());
+        });
+    }
+    
+    toggle() {
+        this.menuBtn.classList.toggle('active');
+        this.mobileMenu.classList.toggle('active');
+        document.body.style.overflow = this.mobileMenu.classList.contains('active') ? 'hidden' : '';
+    }
+    
+    close() {
+        this.menuBtn.classList.remove('active');
+        this.mobileMenu.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+}
+ 
+// ===== Navbar Scroll Effect =====
+class NavbarScroll {
+    constructor() {
+        this.navbar = document.querySelector('.navbar');
+        this.init();
+    }
+    
+    init() {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                this.navbar.classList.add('scrolled');
+            } else {
+                this.navbar.classList.remove('scrolled');
+            }
+        });
+    }
+}
+ 
+// ===== Active Navigation Link =====
+class ActiveNavigation {
+    constructor() {
+        this.navLinks = document.querySelectorAll('.nav-link');
+        this.init();
+    }
+    
+    init() {
+        this.navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                this.navLinks.forEach(l => l.classList.remove('active'));
+                e.target.classList.add('active');
+            });
+        });
+    }
+}
+ 
+// ===== Smooth Scroll =====
+class SmoothScroll {
+    constructor() {
+        this.init();
+    }
+    
+    init() {
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(anchor.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    }
+}
+ 
+// ===== Text Animation =====
+class TextAnimation {
+    constructor() {
+        this.animateElements();
+    }
+    
+    animateElements() {
+        const elements = document.querySelectorAll('.hero-subtitle, .hero-title, .hero-tagline, .hero-description, .hero-buttons, .hero-footer');
+        
+        elements.forEach((el, index) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            
+            setTimeout(() => {
+                el.style.opacity = '1';
+                el.style.transform = 'translateY(0)';
+            }, 200 + (index * 150));
+        });
+    }
+}
+ 
+// ===== Portrait Animation Enhancement =====
+class PortraitAnimation {
+    constructor() {
+        this.portrait = document.querySelector('.portrait-container');
+        this.init();
+    }
+    
+    init() {
+        this.portrait.style.opacity = '0';
+        this.portrait.style.transform = 'translateY(50px) scale(0.95)';
+        this.portrait.style.transition = 'opacity 1s ease, transform 1s ease';
+        
+        setTimeout(() => {
+            this.portrait.style.opacity = '1';
+            this.portrait.style.transform = 'translateY(0) scale(1)';
+        }, 500);
+        
+        window.addEventListener('mousemove', (e) => {
+            const rect = this.portrait.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            
+            const deltaX = (e.clientX - centerX) / 50;
+            const deltaY = (e.clientY - centerY) / 50;
+            
+            this.portrait.style.transform = `translateY(${Math.sin(Date.now() / 1000) * 10}px) rotateY(${deltaX}deg) rotateX(${-deltaY}deg)`;
+        });
+    }
+}
+ 
+// ===== Scroll Reveal System (REPLAYS ON SCROLL BOTH WAYS) =====
+class ScrollReveal {
+    constructor() {
+        const isMobile = window.innerWidth <= 768;
+        this.threshold = isMobile ? 0.08 : 0.15;
+ 
+        this.observer = new IntersectionObserver(
+            (entries) => this.onIntersect(entries),
+            {
+                threshold: this.threshold,
+                rootMargin: '0px 0px -40px 0px'
+            }
+        );
+ 
+        this.observe();
+ 
+        // Update on resize
+        window.addEventListener('resize', () => {
+            const mobile = window.innerWidth <= 768;
+            const newThreshold = mobile ? 0.08 : 0.15;
+            if (newThreshold !== this.threshold) {
+                this.threshold = newThreshold;
+                this.observer.disconnect();
+                this.observer = new IntersectionObserver(
+                    (entries) => this.onIntersect(entries),
+                    { threshold: this.threshold, rootMargin: '0px 0px -40px 0px' }
+                );
+                this.observe();
+            }
+        });
+    }
+ 
+    observe() {
+        document.querySelectorAll('.reveal').forEach(el => {
+            this.observer.observe(el);
+        });
+    }
+ 
+    onIntersect(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // Add visible class when element enters viewport
+                entry.target.classList.add('visible');
+            } else {
+                // Remove visible class when element leaves viewport → allows replay on scroll back
+                entry.target.classList.remove('visible');
+            }
+        });
+    }
+}
+ 
+// ===== Initialize All =====
+document.addEventListener('DOMContentLoaded', () => {
+    new ParticleSystem();
+    new MobileMenu();
+    new NavbarScroll();
+    new ActiveNavigation();
+    new SmoothScroll();
+    new TextAnimation();
+    new PortraitAnimation();
+    new ScrollReveal();
+    
+    console.log('[v0] Portfolio initialized successfully');
+});
+ 
+// ===== Preloader =====
+window.addEventListener('load', () => {
+    document.body.classList.add('loaded');
+});
+ 
+</script>
+</body>
+</html>

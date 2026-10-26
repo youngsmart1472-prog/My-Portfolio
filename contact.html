@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Ebuka.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #000000;
+      --purple: #D1D5DB;
+      --purple-light: #D1D5DB;
+      --purple-bright: #D1D5DB;
+      --purple-dim: rgba(124, 58, 237, 0.15);
+      --glass: rgba(255,255,255,0.03);
+      --glass-border: rgba(124, 58, 237, 0.25);
+      --text: #f0f0f8;
+      --text-muted: #7a7a9a;
+      --text-dim: #4a4a6a;
+      --glow-sm: 0 0 20px rgba(124, 58, 237, 0.3);
+      --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    html, body {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #000000;
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #000; }
+    ::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 2px; }
+
+
+
+
+  /* ===== Glassmorphism Navbar ===== */
+.navbar {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 40px);
+    max-width: 1200px;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    padding: 12px 24px;
+    transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+    background: rgba(10, 10, 15, 0.9);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 20px;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+}
+
+.logo-icon{
+    width:48px;
+    height:48px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:1.4rem;
+    font-weight:800;
+    color:#fff;
+
+    border-radius:14px;
+
+    background:linear-gradient(
+        135deg,
+        #7c3aed,
+        /* #D1D5DB */
+    );
+
+    box-shadow:
+        0 0 15px rgba(209,213,219,.5),
+        0 0 30px rgba(124,58,237,.3);
+}
+
+.logo-text{
+    color:#fff;
+    font-size:1.3rem;
+    font-weight:700;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    text-decoration: none;
+    
+}
+
+.nav-link {
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.7);
+    transition: all 0.3s ease;
+    position: relative;
+    text-decoration: none;
+}
+
+.nav-link:hover {
+    color: white;
+}
+
+.nav-link.active {
+    color: #D1D5DB;
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 3px;
+    background: #D1D5DB;
+    border-radius: 2px;
+    text-decoration: none;
+}
+
+.cta-button {
+    padding: 10px 24px;
+    background: transparent;
+    border: 1px solid #D1D5DB;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.cta-button:hover {
+    background: white;
+    color: #000000;
+}
+
+/* Mobile Menu Button */
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 1001;
+}
+
+.hamburger {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: #ffffff;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.hamburger::before,
+.hamburger::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 2px;
+    background:#ffffff;
+    transition: all 0.3s ease;
+}
+
+.hamburger::before {
+    top: -8px;
+}
+
+.hamburger::after {
+    bottom: -8px;
+}
+
+.mobile-menu-btn.active .hamburger {
+    background: transparent;
+}
+
+.mobile-menu-btn.active .hamburger::before {
+    top: 0;
+    transform: rotate(45deg);
+}
+
+.mobile-menu-btn.active .hamburger::after {
+    bottom: 0;
+    transform: rotate(-45deg);
+}
+
+
+/* Mobile Menu */
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(10, 10, 15, 0.98);
+    backdrop-filter: blur(20px);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.mobile-menu.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-nav-links {
+    list-style: none;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    text-decoration: none;
+}
+
+.mobile-nav-link {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color:  rgba(255, 255, 255, 0.7);
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.mobile-nav-link:hover {
+    color: var(--primary);
+}
+
+.mobile-cta-button {
+    padding: 14px 32px;
+    background: #D1D5DB;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.mobile-cta-button:hover {
+    background: #D1D5DB;
+    transform: scale(1.05);
+}
+    
+
+    .hamburger{
+      display:none;
+    }
+
+    /* ─── PARTICLE CANVAS ─── */
+    #particle-canvas {
+      position: fixed; inset: 0; z-index: 0;
+      pointer-events: none; display: block;
+      width: 100%; height: 100%;
+    }
+
+    /* ─── MAIN CONTENT ─── */
+    main { position: relative; z-index: 2; padding-top: 70px; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 90vh;
+      display: flex; align-items: center;
+      padding: 5rem 5% 4rem;
+      overflow: hidden;
+    }
+    .hero-inner {
+      width: 100%; max-width: 1300px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.35rem 1rem;
+      background: rgba(124,58,237,0.1);
+      border: 1px solid rgba(124,58,237,0.3);
+      border-radius: 50px;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--purple-light);
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--purple-light);
+      animation: pulse-dot 2s infinite;
+    }
+    @keyframes pulse-dot {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 900; line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title .highlight {
+      background: linear-gradient(135deg, var(--purple-light) 0%, var(--purple-bright) 50%, #e879f9 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+    }
+
+    .hero-desc {
+      color: var(--text-muted); font-size: 1rem; line-height: 1.7;
+      max-width: 480px; margin-bottom: 2.5rem;
+    }
+
+    .hero-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.8rem 1.8rem;
+      background: linear-gradient(135deg, var(--purple), #9333ea);
+      border: none; border-radius: 50px;
+      color: #fff; font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      transition: var(--transition);
+      box-shadow: 0 4px 25px rgba(124,58,237,0.4);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 35px rgba(124,58,237,0.55);
+    }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.8rem 1.8rem;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50px;
+      color: var(--text); font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      transition: var(--transition);
+    }
+    .btn-secondary:hover {
+      border-color: rgba(124,58,237,0.5);
+      background: rgba(124,58,237,0.08);
+      transform: translateY(-2px);
+    }
+
+    /* ─── 3D SCENE ─── */
+    .scene-wrap {
+      display: flex; justify-content: center; align-items: center;
+      position: relative; width: 100%; height: 480px;
+    }
+
+    .scene-container {
+      position: relative; width: 340px; height: 340px;
+      display: flex; justify-content: center; align-items: center;
+    }
+
+    /* GEOMETRIC OBJECT */
+    .geom-perspective {
+      perspective: 1200px;
+      width: 140px; height: 140px;
+      position: relative; z-index: 10;
+    }
+    .geom-object {
+      width: 140px; height: 140px;
+      transform-style: preserve-3d;
+      animation: rotateGeom 12s linear infinite;
+      position: relative;
+    }
+    @keyframes rotateGeom {
+      0%   { transform: rotateX(20deg) rotateY(0deg) rotateZ(5deg);   }
+      100% { transform: rotateX(20deg) rotateY(360deg) rotateZ(5deg); }
+    }
+
+    /* Polyhedral shape - octahedron-inspired */
+    .geom-face {
+      position: absolute; width: 100%; height: 100%;
+      background: linear-gradient(135deg, rgba(124,58,237,0.15) 0%, rgba(209,213,219,0.08) 100%);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      backdrop-filter: blur(6px);
+      box-shadow: inset 0 0 30px rgba(124,58,237,0.2), 0 0 20px rgba(124,58,237,0.25);
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    }
+    .geom-face-1 { transform: translateZ(70px) rotateX(0deg); }
+    .geom-face-2 { transform: rotateY(90deg) translateZ(70px); }
+    .geom-face-3 { transform: rotateY(180deg) translateZ(70px); }
+    .geom-face-4 { transform: rotateY(270deg) translateZ(70px); }
+    .geom-face-5 { transform: rotateX(90deg) translateZ(70px); }
+    .geom-face-6 { transform: rotateX(-90deg) translateZ(70px); }
+    .geom-face-7 { transform: rotateX(45deg) rotateY(45deg) translateZ(99px); }
+    .geom-face-8 { transform: rotateX(-45deg) rotateY(-45deg) translateZ(99px); }
+
+    /* Core glow inside geometry */
+    .geom-core {
+      position: absolute; inset: 20%;
+      background: radial-gradient(sphere, rgba(209,213,219,0.8) 0%, rgba(196,131,252,0.4) 40%, transparent 70%);
+      filter: blur(12px);
+      box-shadow: 0 0 40px rgba(124,58,237,0.6), 0 0 80px rgba(209,213,219,0.3);
+      border-radius: 50%;
+    }
+
+    /* ORBIT RINGS */
+    .orbits {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .orbit-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1.5px solid rgba(124,58,237,0.35);
+      box-shadow: 0 0 12px rgba(124,58,237,0.15);
+    }
+    .orbit-ring-1 {
+      width: 230px; height: 230px;
+      animation: orbit1 6s linear infinite;
+    }
+    .orbit-ring-2 {
+      width: 290px; height: 290px;
+      animation: orbit2 9s linear infinite reverse;
+      border-color: rgba(209,213,219,0.25);
+    }
+    .orbit-ring-3 {
+      width: 340px; height: 340px;
+      animation: orbit3 14s linear infinite;
+      border-color: rgba(196,131,252,0.15);
+      border-style: dashed;
+    }
+
+    @keyframes orbit1 {
+      from { transform: rotateX(72deg) rotateZ(0deg); }
+      to   { transform: rotateX(72deg) rotateZ(360deg); }
+    }
+    @keyframes orbit2 {
+      from { transform: rotateX(55deg) rotateZ(0deg); }
+      to   { transform: rotateX(55deg) rotateZ(360deg); }
+    }
+    @keyframes orbit3 {
+      from { transform: rotateX(80deg) rotateZ(0deg); }
+      to   { transform: rotateX(80deg) rotateZ(360deg); }
+    }
+
+    /* ORBIT SPHERES */
+    .orbit-sphere {
+      position: absolute;
+      border-radius: 50%;
+      box-shadow: 0 0 15px currentColor, 0 0 30px currentColor;
+    }
+    .orbit-ring-1 .orbit-sphere {
+      width: 12px; height: 12px;
+      background: radial-gradient(circle at 35% 35%, #e879f9, #7c3aed);
+      color: rgba(209,213,219,0.8);
+      top: -6px; left: 50%; transform: translateX(-50%);
+    }
+    .orbit-ring-2 .orbit-sphere {
+      width: 10px; height: 10px;
+      background: radial-gradient(circle at 35% 35%, #c084fc, #5b21b6);
+      color: rgba(124,58,237,0.6);
+      top: -5px; left: 50%; transform: translateX(-50%);
+    }
+    .orbit-ring-3 .orbit-sphere {
+      width: 8px; height: 8px;
+      background: radial-gradient(circle at 35% 35%, #f0abfc, #7c3aed);
+      color: rgba(196,131,252,0.5);
+      top: -4px; left: 50%; transform: translateX(-50%);
+    }
+
+    /* BASE PLATFORM */
+    .base-platform {
+      position: absolute;
+      bottom: 20px; left: 50%; transform: translateX(-50%);
+      width: 160px; height: 12px;
+      background: radial-gradient(ellipse, rgba(124,58,237,0.6) 0%, transparent 70%);
+      filter: blur(6px);
+      animation: platformPulse 3s ease-in-out infinite;
+    }
+    .base-ring {
+      position: absolute;
+      bottom: 24px; left: 50%; transform: translateX(-50%);
+      width: 100px; height: 18px;
+      border: 1px solid rgba(124,58,237,0.4);
+      border-radius: 50%;
+      animation: platformPulse 3s ease-in-out infinite 0.5s;
+    }
+    @keyframes platformPulse {
+      0%,100% { opacity: 0.6; transform: translateX(-50%) scaleX(1); }
+      50%      { opacity: 1;   transform: translateX(-50%) scaleX(1.1); }
+    }
+
+    /* FLOATING PARTICLES */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: floatParticle linear infinite;
+      pointer-events: none;
+    }
+    @keyframes floatParticle {
+      0%   { transform: translateY(0px) translateX(0px); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 1; }
+      100% { transform: translateY(-80px) translateX(var(--drift)); opacity: 0; }
+    }
+
+    /* ─── SECTION WRAPPER ─── */
+    .section {
+      padding: 4rem 5%;
+      max-width: 1300px; margin: 0 auto;
+    }
+
+    /* ─── GLASS CARD ─── */
+    .glass-card {
+      background: rgba(8, 8, 14, 0.75);
+      border: 1px solid rgba(124, 58, 237, 0.2);
+      border-radius: 20px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      overflow: hidden;
+      position: relative;
+    }
+    .glass-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(209,213,219,0.35), transparent);
+    }
+    .glass-card:hover {
+      border-color: rgba(124,58,237,0.38);
+      box-shadow: 0 0 30px rgba(124,58,237,0.08);
+    }
+
+    /* ─── CONNECT + QUICK GRID ─── */
+    .connect-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-header {
+      padding: 1.8rem 1.8rem 1rem;
+    }
+    .card-title {
+      font-size: 1.3rem; font-weight: 700; margin-bottom: 0.3rem;
+    }
+    .card-subtitle {
+      color: var(--text-muted); font-size: 0.875rem;
+    }
+
+    /* CONTACT LIST */
+    .contact-list {
+      padding: 0 1.2rem 1.4rem;
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 0.85rem 1rem;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(124,58,237,0.12);
+      border-radius: 12px;
+      cursor: pointer; text-decoration: none;
+      transition: var(--transition);
+      position: relative; overflow: hidden;
+    }
+    .contact-item::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(124,58,237,0.08) 0%, transparent 100%);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .contact-item:hover::before { opacity: 1; }
+    .contact-item:hover {
+      border-color: rgba(124,58,237,0.4);
+      transform: translateX(4px);
+      box-shadow: 0 4px 20px rgba(124,58,237,0.15);
+    }
+
+    .contact-icon-wrap {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: rgba(124,58,237,0.15);
+      border: 1px solid rgba(124,58,237,0.25);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+    .contact-item:hover .contact-icon-wrap {
+      background: rgba(124,58,237,0.25);
+      box-shadow: 0 0 15px rgba(124,58,237,0.3);
+    }
+    .contact-icon-wrap svg { color: var(--purple-light); }
+
+    .contact-info { flex: 1; }
+    .contact-info-title {
+      font-size: 0.85rem; font-weight: 600; color: var(--text);
+      margin-bottom: 0.1rem;
+    }
+    .contact-info-val {
+      font-size: 0.78rem; color: var(--text-muted);
+    }
+    .contact-arrow {
+      color: var(--text-dim); transition: var(--transition);
+    }
+    .contact-item:hover .contact-arrow {
+      color: var(--purple-light); transform: translateX(3px);
+    }
+
+    /* QUICK CONTACT */
+    .quick-btns {
+      padding: 0 1.4rem 1rem;
+      display: flex; flex-direction: column; gap: 0.65rem;
+    }
+    .quick-btn {
+      display: flex; align-items: center; justify-content: center; gap: 0.7rem;
+      padding: 0.85rem 1.5rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(124,58,237,0.2);
+      border-radius: 12px;
+      color: var(--text); font-size: 0.875rem; font-weight: 600;
+      text-decoration: none; cursor: pointer;
+      transition: var(--transition);
+    }
+    .quick-btn:hover {
+      background: rgba(124,58,237,0.12);
+      border-color: rgba(124,58,237,0.5);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(124,58,237,0.2);
+    }
+    .quick-btn svg { color: var(--purple-light); flex-shrink: 0; }
+
+    .social-row {
+      display: flex; gap: 0.8rem; justify-content: center;
+      padding: 0.8rem 1.4rem 1.4rem;
+    }
+    .social-btn {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(124,58,237,0.15);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); text-decoration: none;
+      transition: var(--transition);
+    }
+    .social-btn:hover {
+      border-color: rgba(124,58,237,0.5);
+      color: var(--purple-light);
+      background: rgba(124,58,237,0.1);
+      transform: translateY(-2px);
+    }
+
+    /* ─── FORM + WHY GRID ─── */
+    .form-why-grid {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.5rem;
+    }
+
+    /* FORM */
+    .form-section { padding: 1.8rem; }
+    .form-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 0; }
+    .form-group.full { grid-column: 1 / -1; }
+
+    .input-wrap {
+      position: relative; display: flex; align-items: center;
+    }
+    .input-icon {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      color: var(--text-dim); pointer-events: none;
+      transition: color 0.25s;
+      display: flex;
+    }
+    .textarea-icon { top: 16px; transform: none; }
+
+    .form-input, .form-textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(124,58,237,0.18);
+      border-radius: 12px;
+      padding: 0.85rem 1rem 0.85rem 2.8rem;
+      color: var(--text);
+      font-size: 0.875rem; font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: var(--transition);
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--text-dim); }
+    .form-input:focus, .form-textarea:focus {
+      border-color: rgba(124,58,237,0.6);
+      background: rgba(124,58,237,0.06);
+      box-shadow: 0 0 0 3px rgba(124,58,237,0.1), 0 0 24px rgba(124,58,237,0.12);
+    }
+    .input-wrap:has(.form-input:focus) .input-icon,
+    .input-wrap:has(.form-textarea:focus) .input-icon { color: var(--purple-light); }
+
+    .form-textarea {
+      resize: vertical; min-height: 130px;
+      padding-top: 0.85rem;
+    }
+
+    .btn-send {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.85rem 2rem;
+      background: linear-gradient(135deg, #7c3aed, #9333ea);
+      border: none; border-radius: 12px;
+      color: #fff; font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; margin-top: 0.5rem;
+      transition: var(--transition);
+      box-shadow: 0 4px 25px rgba(124,58,237,0.4);
+    }
+    .btn-send:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 35px rgba(124,58,237,0.55);
+    }
+    .btn-send svg { transition: transform 0.25s; }
+    .btn-send:hover svg { transform: translateX(3px); }
+
+    /* WHY CARD */
+    .why-card {
+      padding: 1.8rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .why-visual {
+      display: flex; justify-content: center; margin-bottom: 1.5rem;
+    }
+    .why-icon-center {
+      width: 80px; height: 80px;
+      background: radial-gradient(circle, rgba(124,58,237,0.3) 0%, rgba(124,58,237,0.05) 70%);
+      border: 1px solid rgba(124,58,237,0.3);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      box-shadow: 0 0 30px rgba(124,58,237,0.3);
+    }
+    .why-icon-center::before {
+      content: '';
+      position: absolute; inset: -12px;
+      border: 1px solid rgba(124,58,237,0.15);
+      border-radius: 50%;
+      animation: pulseRing 3s ease-out infinite;
+    }
+    @keyframes pulseRing {
+      0%   { transform: scale(1); opacity: 0.6; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+
+    .why-item {
+      display: flex; align-items: flex-start; gap: 0.9rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .why-item:last-child { border-bottom: none; }
+    .why-item-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(124,58,237,0.12);
+      border: 1px solid rgba(124,58,237,0.2);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; color: var(--purple-light);
+      transition: var(--transition);
+    }
+    .why-item:hover .why-item-icon {
+      background: rgba(124,58,237,0.22);
+      box-shadow: 0 0 12px rgba(124,58,237,0.25);
+    }
+    .why-item-title { font-size: 0.875rem; font-weight: 600; margin-bottom: 0.15rem; }
+    .why-item-desc { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+
+    /* ─── CTA BANNER ─── */
+    .cta-section {
+      padding: 2rem 5% 5rem;
+      max-width: 1300px; margin: 0 auto;
+    }
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(124,58,237,0.12) 0%, rgba(88,28,220,0.08) 50%, rgba(124,58,237,0.06) 100%);
+      border: 1px solid rgba(124,58,237,0.25);
+      border-radius: 24px;
+      padding: 2.5rem 3rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+      position: relative; overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent 10%, rgba(209,213,219,0.5) 50%, transparent 90%);
+    }
+    .cta-banner::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 20% 50%, rgba(124,58,237,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .cta-orb {
+      width: 70px; height: 70px;
+      background: radial-gradient(circle, rgba(209,213,219,0.4) 0%, transparent 70%);
+      border: 1px solid rgba(209,213,219,0.3);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 30px rgba(124,58,237,0.4);
+      animation: orbFloat 4s ease-in-out infinite;
+    }
+    @keyframes orbFloat {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+    .cta-text h2 {
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-weight: 800; margin-bottom: 0.4rem; letter-spacing: -0.5px;
+    }
+    .cta-text p { color: var(--text-muted); font-size: 0.9rem; }
+    .btn-cta {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.9rem 2rem;
+      background: linear-gradient(135deg, #7c3aed, #9333ea);
+      border: none; border-radius: 50px;
+      color: #fff; font-size: 0.9rem; font-weight: 700;
+      cursor: pointer; text-decoration: none; white-space: nowrap;
+      transition: var(--transition);
+      box-shadow: 0 4px 30px rgba(124,58,237,0.5);
+    }
+    .btn-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 40px rgba(124,58,237,0.65);
+    }
+
+    /* ─── FOOTER ─── */
+    .footer {
+            padding:80px 8% 40px;
+            background:#050505;
+            position:relative;
+        }
+
+        .footer-top-line {
+            width:100%;
+            height:2px;
+            background:#D1D5DB;
+            box-shadow:0 0 20px #D1D5DB;
+            margin-bottom:70px;
+        }
+
+        .footer-grid {
+            display:grid;
+            grid-template-columns:1.5fr 1fr 1fr 1.2fr;
+            gap:60px;
+        }
+
+        .footer-brand h2 {
+            font-size:2.5rem;
+            margin-bottom:20px;
+            color:#fff;
+        }
+
+        .footer-brand p {
+            color:#b5b5b5;
+            line-height:1.8;
+            margin-bottom:25px;
+        }
+
+        .contact-mini {
+            display:flex;
+            gap:15px;
+            margin-bottom:20px;
+            align-items:center;
+        }
+
+        .contact-mini i {
+            width:50px;
+            height:50px;
+            border:1px solid #D1D5DB;
+            border-radius:14px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:#D1D5DB;
+        }
+
+        .contact-mini span {
+            color:#D1D5DB;
+            font-size:14px;
+        }
+
+        .contact-mini p {
+            margin:0;
+            color:#fff;
+        }
+
+        .footer-links h3,
+        .footer-newsletter h3 {
+            margin-bottom:30px;
+            font-size:1.6rem;
+        }
+
+        .footer-links a {
+            display:block;
+            color:#cfcfcf;
+            text-decoration:none;
+            margin-bottom:18px;
+            transition:.3s;
+        }
+
+        .footer-links a:hover {
+            color:#D1D5DB;
+            padding-left:8px;
+        }
+
+        .footer-newsletter p {
+            color:#b5b5b5;
+            margin-bottom:25px;
+            line-height:1.8;
+        }
+
+        .footer-newsletter input {
+            width:100%;
+            padding:18px;
+            border-radius:14px;
+            border:1px solid rgba(209,213,219,.3);
+            background:transparent;
+            color:white;
+            margin-bottom:20px;
+        }
+
+        .footer-newsletter button {
+            width:100%;
+            padding:18px;
+            border:none;
+            border-radius:14px;
+            background:linear-gradient(135deg, #7c3aed, #D1D5DB);
+            color:white;
+            font-weight:600;
+            cursor:pointer;
+        }
+
+        .footer-divider {
+            height:1px;
+            background:rgba(209,213,219,.3);
+            margin:70px 0 40px;
+        }
+
+        .footer-bottom {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:30px;
+        }
+
+        .socials {
+            display:flex;
+            gap:15px;
+        }
+
+        .socials a {
+            width:55px;
+            height:55px;
+            border:1px solid #D1D5DB;
+            border-radius:14px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:white;
+            text-decoration:none;
+            transition:.3s;
+        }
+
+        .socials a:hover {
+            background:#D1D5DB;
+        }
+
+        .copyright {
+            text-align:center;
+            color:#b5b5b5;
+            line-height:1.8;
+        }
+
+        .footer-top-btn {
+            width:70px;
+            height:70px;
+            border:2px solid #D1D5DB;
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:white;
+            text-decoration:none;
+            font-size:1.3rem;
+        }
+
+        .footer-top-btn:hover {
+            background:#D1D5DB;
+        }
+
+         @media(max-width:991px) {
+            .footer-grid {
+                grid-template-columns:1fr;
+            }
+            .footer-bottom {
+                flex-direction:column;
+                text-align:center;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+    /* ─── SCROLL TO TOP ─── */
+    .scroll-top {
+      position: fixed; bottom: 2rem; right: 2rem;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, #7c3aed, #9333ea);
+      border: none; cursor: pointer; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(124,58,237,0.4);
+      transition: var(--transition); z-index: 100;
+      opacity: 0; pointer-events: none;
+    }
+    .scroll-top.visible { opacity: 1; pointer-events: auto; }
+    .scroll-top:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(124,58,237,0.55); }
+
+    /* ─── ANIMATIONS (Intersection Observer) ─── */
+    .anim {
+      opacity: 0;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .anim.from-left  { transform: translateX(-60px); }
+    .anim.from-right { transform: translateX(60px); }
+    .anim.from-bottom{ transform: translateY(40px); }
+    .anim.scale-in   { transform: scale(0.92); }
+    .anim.visible {
+      opacity: 1; transform: none;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-badge { margin-left: auto; margin-right: auto; }
+      .hero-desc { margin-left: auto; margin-right: auto; }
+      .hero-btns { justify-content: center; }
+      .scene-wrap { height: 380px; }
+      .form-why-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburgerr { display: block; }
+      .hamburger { display: block; }
+      .connect-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .cta-banner {
+        flex-direction: column; text-align: center; padding: 2rem 1.5rem;
+      }
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .hero { padding: 4rem 5% 3rem; }
+
+       .navbar {
+                padding: 10px 20px;
+            }
+            
+            .nav-links,
+            .cta-button {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+
+    }
+    
+    @media (max-width: 480px) {
+      .hero-title { font-size: 2rem; }
+      .scene-wrap { height: 300px; }
+      .scene-container { width: 260px; height: 260px; }
+      .orbit-ring-3 { width: 260px; height: 260px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Particle canvas (sits behind everything) -->
+<canvas id="particle-canvas"></canvas>
+
+
+ <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">E</span>
+                <span class="logo-text">Ebuka</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="projects.html" class="nav-link">Projects</a></li>
+                <li><a href="contact.html" class="nav-link active">Contact</a></li>
+            </ul>
+            
+            <a href="contact.html" class="cta-button">Let&apos;s Talk</a>
+            
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </nav>
+ 
+   
+ 
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <ul class="mobile-nav-links">
+            <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+            <li><a href="about.html" class="mobile-nav-link">About</a></li>
+            <li><a href="projects.html" class="mobile-nav-link">Projects</a></li>
+            <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
+        </ul>
+        <a href="contact.html" class="mobile-cta-button">Let&apos;s Talk</a>
+    </div>
+
+
+  <button class="hamburgerr" id="hamburger" aria-label="Toggle menu">
+  
+  </button>
+
+
+
+
+<!-- ─── MAIN ─── -->
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-left anim from-left">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          GET IN TOUCH
+        </div>
+        <h1 class="hero-title">
+          Let's Build Something
+          <span class="highlight">Exceptional Together</span>
+        </h1>
+        <p class="hero-desc">
+          Have a project idea, business inquiry, or collaboration opportunity?
+          I'd love to hear about it.
+        </p>
+      </div>
+
+      <div class="scene-wrap anim from-right">
+        <div class="scene-container">
+          <!-- Orbit rings -->
+          <!-- <div class="orbits">
+            <div class="orbit-ring orbit-ring-1">
+              <div class="orbit-sphere"></div>
+            </div>
+            <div class="orbit-ring orbit-ring-2">
+              <div class="orbit-sphere"></div>
+            </div>
+            <div class="orbit-ring orbit-ring-3">
+              <div class="orbit-sphere"></div>
+            </div>
+          </div> -->
+
+          <!-- 3D Geometric Object -->
+          <!-- <div class="geom-perspective">
+            <div class="geom-object" id="geomObject">
+              <div class="geom-face geom-face-1"></div>
+              <div class="geom-face geom-face-2"></div>
+              <div class="geom-face geom-face-3"></div>
+              <div class="geom-face geom-face-4"></div>
+              <div class="geom-face geom-face-5"></div>
+              <div class="geom-face geom-face-6"></div>
+              <div class="geom-face geom-face-7"></div>
+              <div class="geom-face geom-face-8"></div>
+              <div class="geom-core"></div>
+            </div>
+          </div> -->
+
+          <!-- Base glow -->
+          <!-- <div class="base-platform"></div>
+          <div class="base-ring"></div> -->
+
+          <!-- Floating particles container -->
+          <div id="particles"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONNECT + QUICK -->
+  <div class="section">
+    <div class="connect-grid">
+
+      <!-- Let's Connect -->
+      <div class="glass-card anim from-left">
+        <div class="card-header">
+          <h2 class="card-title">Let's Connect</h2>
+          <p class="card-subtitle">Choose your preferred way to reach out to me.</p>
+        </div>
+        <div class="contact-list">
+
+          <a href="mailto:ebukainnocen1472@gmail.com" class="contact-item">
+            <div class="contact-icon-wrap">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
+            <div class="contact-info">
+              <div class="contact-info-title">Email</div>
+              <div class="contact-info-val">ebukainnocen1472@gmail.com</div>
+            </div>
+            <svg class="contact-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+
+          <a href="https://wa.me/2347026991182" target="_blank" class="contact-item">
+            <div class="contact-icon-wrap">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </div>
+            <div class="contact-info">
+              <div class="contact-info-title">WhatsApp</div>
+              <div class="contact-info-val">+234 702 699 1182</div>
+            </div>
+            <svg class="contact-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+
+          <a href="https://github.com/youngsmart1472-prog" target="_blank" class="contact-item">
+            <div class="contact-icon-wrap">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </div>
+            <div class="contact-info">
+              <div class="contact-info-title">GitHub</div>
+              <div class="contact-info-val">github.com/youngsmart1472-prog</div>
+            </div>
+            <svg class="contact-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+
+          <a href="https://linkedin.com/in/ebuka-innocen" target="_blank" class="contact-item">
+            <div class="contact-icon-wrap">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            <div class="contact-info">
+              <div class="contact-info-title">LinkedIn</div>
+              <div class="contact-info-val">linkedin.com/in/ebuka-innocen</div>
+            </div>
+            <svg class="contact-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- Quick Contact -->
+      <div class="glass-card anim from-right">
+        <div class="card-header">
+          <h2 class="card-title">Quick Contact</h2>
+          <p class="card-subtitle">Reach out instantly through your preferred platform.</p>
+        </div>
+        <div class="quick-btns">
+          <a href="mailto:ebukainnocen1472@gmail.com" class="quick-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            Email Me
+          </a>
+          <a href="https://wa.me/2347026991182" target="_blank" class="quick-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            WhatsApp Me
+          </a>
+          <a href="https://github.com/youngsmart1472-prog" target="_blank" class="quick-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            View GitHub
+          </a>
+        </div>
+        <div class="social-row">
+          <!-- Twitter/X -->
+          <a href="#" class="social-btn" title="Twitter">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M4 20L20 4"/></svg>
+          </a>
+          <!-- Instagram -->
+          <a href="#" class="social-btn" title="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </a>
+          <!-- Website -->
+          <a href="#" class="social-btn" title="Website">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FORM + WHY -->
+    <div class="form-why-grid" id="contact-form">
+
+      <!-- Form -->
+      <div class="glass-card anim from-left">
+        <div class="form-section">
+          <h2 class="card-title" style="margin-bottom:0.3rem;">Send Me a Message</h2>
+          <p class="card-subtitle" style="margin-bottom:1.5rem;">Fill out the form and I'll get back to you as soon as possible.</p>
+
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <div class="input-wrap">
+                  <input type="text" class="form-input" placeholder="Your Name" name="name" required />
+                  <span class="input-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  </span>
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="input-wrap">
+                  <input type="email" class="form-input" placeholder="Your Email" name="email" required />
+                  <span class="input-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:1rem;">
+              <div class="input-wrap">
+                <input type="text" class="form-input" placeholder="Subject" name="subject" />
+                <span class="input-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:1rem;">
+              <div class="input-wrap" style="align-items:flex-start;">
+                <textarea class="form-textarea" placeholder="Your Message / Project Details" name="message" rows="5" required></textarea>
+                <span class="input-icon textarea-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-send">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Send Message
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Why Work With Me -->
+      <div class="glass-card why-card anim from-right">
+        <div class="why-visual">
+          <div class="why-icon-center">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(209,213,219,0.8)" stroke-width="1.5">
+              <circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7" stroke-dasharray="2 2"/><circle cx="12" cy="12" r="10"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="why-item">
+          <div class="why-item-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div class="why-item-text">
+            <div class="why-item-title">Fast Response</div>
+            <div class="why-item-desc">I usually reply within 24 hours.</div>
+          </div>
+        </div>
+
+        <div class="why-item">
+          <div class="why-item-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="why-item-text">
+            <div class="why-item-title">Open To Opportunities</div>
+            <div class="why-item-desc">Always excited about new projects.</div>
+          </div>
+        </div>
+
+        <div class="why-item">
+          <div class="why-item-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="why-item-text">
+            <div class="why-item-title">Let's Build Together</div>
+            <div class="why-item-desc">Your idea + my skills = amazing results.</div>
+          </div>
+        </div>
+
+        <div class="why-item">
+          <div class="why-item-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="why-item-text">
+            <div class="why-item-title">Quality Development</div>
+            <div class="why-item-desc">Clean, scalable, production-ready code.</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CTA BANNER -->
+  <div class="cta-section anim from-bottom">
+    <div class="cta-banner">
+      <div class="cta-orb">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="rgba(196,131,252,0.9)" stroke-width="1.5">
+          <circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="9"/>
+        </svg>
+      </div>
+      <div class="cta-text">
+        <h2>Ready to turn your idea into reality?</h2>
+        <p>Let's create something amazing together.</p>
+      </div>
+      <a href="contact.html" class="btn-cta">
+        Start a Project
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<!-- ─── FOOTER ─── -->
+ <footer class="footer">
+        <div class="footer-top-line"></div>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h2>● Ebuka</h2>
+                <p>I build modern, responsive and user-friendly web experiences that make an impact.</p>
+                <div class="contact-mini">
+                    <i class="fab fa-whatsapp"></i>
+                    <div>
+                        <span>Call / WhatsApp</span>
+                        <p>+234 702 699 1182</p>
+                    </div>
+                </div>
+                <div class="contact-mini">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <span>Email</span>
+                        <p>ebukainnocen1472@gmail.com</p>
+                    </div>
+                </div>
+                <div class="contact-mini">
+                    <i class="fas fa-location-dot"></i>
+                    <div>
+                        <span>Location</span>
+                        <p>Akwa Ibom State, Nigeria.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="projects.html">Projects</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Services</h3>
+                <a href="#">Frontend Development</a>
+                <a href="#">UI/UX Design</a>
+                <a href="#">Responsive Design</a>
+                <a href="#">Web Development</a>
+                <a href="#">Performance Optimization</a>
+            </div>
+
+            <div class="footer-newsletter">
+                <h3>Stay Updated</h3>
+                <p>Subscribe to get the latest updates on new projects and articles.</p>
+                <input type="email" placeholder="Your email address">
+                <button>Subscribe <i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-bottom">
+            <div class="socials">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+            <div class="copyright">
+                © 2026 Ebuka. All Rights Reserved.<br>
+                Transforming ideas into modern, responsive, and engaging web experiences.
+            </div>
+            <a href="#top" class="footer-top-btn"><i class="fas fa-arrow-up"></i></a>
+        </div>
+    </footer>
+
+<!-- Scroll to top -->
+<button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- ─── JAVASCRIPT ─── -->
+<script>
+
+
+
+
+
+const hoverItems = document.querySelectorAll("a, button");
+
+hoverItems.forEach(item => {
+    item.addEventListener("mouseenter", () => {
+        ring.style.width = "70px";
+        ring.style.height = "70px";
+    });
+
+    item.addEventListener("mouseleave", () => {
+        ring.style.width = "40px";
+        ring.style.height = "40px";
+    });
+});
+
+
+
+
+
+
+   /* ── Mobile nav toggle ── */
+    const menuBtn = document.querySelector(".mobile-menu-btn");
+        const mobileMenu = document.querySelector(".mobile-menu");
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener("click", () => {
+                menuBtn.classList.toggle("active");
+                mobileMenu.classList.toggle("active");
+            });
+            document.querySelectorAll('.mobile-nav-link, .mobile-cta-button').forEach(link => {
+                link.addEventListener('click', () => {
+                    menuBtn.classList.remove("active");
+                    mobileMenu.classList.remove("active");
+                });
+            });
+        }
+  // ── HAMBURGER ──
+  // const hamburger = document.getElementById('hamburger');
+  // const mobileMenu = document.getElementById('mobileMenu');
+  // hamburger.addEventListener('click', () => {
+  //   mobileMenu.classList.toggle('open');
+  // });
+
+  // ── SCROLL TO TOP ──
+  const scrollTopBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+  });
+  scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // ── CANVAS PARTICLE SYSTEM ──
+  (function initParticles() {
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    const isMobile = () => window.innerWidth < 768;
+    let particles = [];
+
+    function resize() {
+      canvas.width  = window.innerWidth;
+      canvas.height = document.documentElement.scrollHeight;
+    }
+
+    function buildParticles() {
+      const count = isMobile() ? 35 : 60;
+      particles = [];
+      for (let i = 0; i < count; i++) {
+        const isPurple = Math.random() < 0.35;
+        particles.push({
+          x:          Math.random() * canvas.width,
+          y:          Math.random() * canvas.height,
+          r:          Math.random() * 1.5 + 1.2,   // 1.2–2.7 px solid dot
+          vx:         (Math.random() - 0.5) * 0.18,
+          vy:         (Math.random() - 0.5) * 0.18,
+          baseAlpha:  Math.random() * 0.3 + 0.7,   // 0.7–1.0
+          pulse:      Math.random() * Math.PI * 2,
+          pulseSpeed: Math.random() * 0.01 + 0.005,
+          isPurple,
+        });
+      }
+    }
+
+    function drawParticle(p) {
+      const alpha = p.baseAlpha * (0.85 + 0.15 * Math.sin(p.pulse));
+      const color = p.isPurple
+        ? `rgba(192,132,252,${alpha})`
+        : `rgba(255,255,255,${alpha})`;
+
+      // Soft glow halo — one pass, small radius, low alpha
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2);
+      ctx.fillStyle = p.isPurple
+        ? `rgba(209,213,219,${alpha * 0.18})`
+        : `rgba(255,255,255,${alpha * 0.12})`;
+      ctx.fill();
+
+      // Crisp solid dot
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+
+    function tick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.pulse += p.pulseSpeed;
+
+        // wrap at edges
+        if (p.x < -4)              p.x = canvas.width  + 4;
+        if (p.x > canvas.width  + 4) p.x = -4;
+        if (p.y < -4)              p.y = canvas.height + 4;
+        if (p.y > canvas.height + 4) p.y = -4;
+
+        drawParticle(p);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // Rebuild canvas height whenever page height changes (e.g. mobile accordion)
+    const resizeObserver = new ResizeObserver(() => {
+      resize();
+      // reposition any out-of-bounds particles
+      for (const p of particles) {
+        if (p.y > canvas.height) p.y = Math.random() * canvas.height;
+      }
+    });
+    resizeObserver.observe(document.body);
+
+    window.addEventListener('resize', () => {
+      resize();
+      buildParticles();
+    });
+
+    resize();
+    buildParticles();
+    tick();
+  })();
+
+  // ── SCENE LOCAL PARTICLES (inside hero scene) ──
+  (function createSceneParticles() {
+    const container = document.getElementById('particles');
+    const colors = ['rgba(209,213,219,0.7)', 'rgba(196,131,252,0.55)', 'rgba(232,121,249,0.45)', 'rgba(255,255,255,0.35)'];
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 2.5 + 1;
+      const x = (Math.random() - 0.5) * 300;
+      const y = (Math.random() - 0.5) * 300;
+      const duration = Math.random() * 4 + 3;
+      const delay = Math.random() * 5;
+      const drift = (Math.random() - 0.5) * 40;
+      p.style.cssText = `width:${size}px;height:${size}px;left:calc(50% + ${x}px);top:calc(50% + ${y}px);background:${colors[Math.floor(Math.random()*colors.length)]};box-shadow:0 0 ${size*3}px ${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${duration}s;animation-delay:${delay}s;--drift:${drift}px;`;
+      container.appendChild(p);
+    }
+  })();
+
+  // ── INTERSECTION OBSERVER (scroll animations) ──
+  const animElems = document.querySelectorAll('.anim');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        // Stagger children if needed
+        entry.target.classList.add('visible');
+      } else {
+        // Re-animate on scroll back
+        entry.target.classList.remove('visible');
+      }
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: '0px 0px -40px 0px'
+  });
+
+  animElems.forEach((el, i) => {
+    // stagger delay
+    el.style.transitionDelay = `${(i % 4) * 0.08}s`;
+    observer.observe(el);
+  });
+
+  // ── CONTACT FORM SUBMIT ──
+  const form = document.getElementById('contactForm');
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = form.querySelector('.btn-send');
+    const original = btn.innerHTML;
+    btn.innerHTML = `
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="animation:spin 0.8s linear infinite"><polyline points="23 4 23 11 16 11"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 11"/></svg>
+      Sending...`;
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.innerHTML = `
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Message Sent!`;
+      btn.style.background = 'linear-gradient(135deg, #059669, #10b981)';
+      setTimeout(() => {
+        btn.innerHTML = original;
+        btn.style.background = '';
+        btn.disabled = false;
+        form.reset();
+      }, 2500);
+    }, 1500);
+  });
+
+  // ── SPIN KEYFRAME FOR LOADING ──
+  const style = document.createElement('style');
+  style.textContent = '@keyframes spin { from{transform:rotate(0)} to{transform:rotate(360deg)} }';
+  document.head.appendChild(style);
+</script>
+</body>
+</html>
